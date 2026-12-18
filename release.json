@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0+af95b54",
-  "x86_64-linux": "6fa4420269c3422dd51d9e4755bf9d3971eab9d0319c6ea2765993916fc14e89",
-  "aarch64-darwin": "e3dca4b0359c555e71dcb3e5d07451884fc925f9bd4ac22bc9e4dda8f35dbc9c"
+  "version": "0.3.0+8b8ef81",
+  "x86_64-linux": "793bcce67349f62753b3fcf01e483d2fce87f7cff4df5d3505f3dc2f91b2bf47",
+  "aarch64-darwin": "1b4b100023545b21ea1db2bc09f0b5af137ef99b770699e3c134344d0e137581"
 }
