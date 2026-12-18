@@ -95,7 +95,6 @@ env:
 | `oidc-request-backoff-ms` | `CERBERNIX_OIDC_REQUEST_BACKOFF_MS` | `500` | Initial OIDC retry backoff in milliseconds, doubled after each failed attempt |
 | `version` | `CERBERNIX_VERSION` | [release.json](release.json) | Explicit release tag (e.g. `v0.1.0+05e5cea`). Omit to use the release pinned by this action revision. |
 | `max-uploads` | `CERBERNIX_MAX_UPLOADS` | `8` | Max concurrent uploads |
-| `debounce` | `CERBERNIX_DEBOUNCE` | `5` | Batch debounce time in seconds |
 
 Action inputs take precedence over environment variables.
 
@@ -109,7 +108,6 @@ Action inputs take precedence over environment variables.
 | `tokenFile`  | path or null | `null`             | File containing bearer token (read at runtime)     |
 | `netrcFile`  | path or null | `null`             | Path to a netrc file for credential lookup         |
 | `socket`     | string       | platform-dependent | Unix socket path                                   |
-| `debounce`   | int          | `5`                | Batch debounce seconds                             |
 | `maxUploads` | int          | `8`                | Max concurrent uploads                             |
 | `logFile`    | path or null | `null`             | Path to a file for daemon log output               |
 

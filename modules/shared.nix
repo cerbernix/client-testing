@@ -33,12 +33,6 @@ in {
       description = "Path to the unix socket for the cerbernix daemon.";
     };
 
-    debounce = lib.mkOption {
-      type = lib.types.int;
-      default = 5;
-      description = "Batch debounce time in seconds.";
-    };
-
     maxUploads = lib.mkOption {
       type = lib.types.int;
       default = 8;

@@ -12,7 +12,6 @@ let
     exec ${lib.getExe cfg.package} daemon \
       --cache-url "${cfg.cacheUrl}" \
       --socket "${cfg.socket}" \
-      --debounce "${toString cfg.debounce}" \
       --max-uploads "${toString cfg.maxUploads}" \
       ${lib.optionalString (cfg.netrcFile != null) ''--netrc-file "${cfg.netrcFile}"''}
   '');
