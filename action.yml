@@ -29,9 +29,8 @@ inputs:
     required: false
     default: "500"
   version:
-    description: Release tag to install (e.g. v0.1.0+05e5cea). Use "latest" to auto-detect.
+    description: Release tag to install (e.g. v0.1.0+05e5cea). Omit for the release pinned by this action revision.
     required: false
-    default: latest
   max-uploads:
     description: Maximum concurrent uploads to the cache.
     required: false

@@ -4,17 +4,12 @@
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
   outputs = { self, nixpkgs }: let
-    version = "0.2.0+a6c1867";
-
+    release = builtins.fromJSON (builtins.readFile ./release.json);
+    inherit (release) version;
+    tag = builtins.replaceStrings ["+"] ["%2B"] "v${version}";
     sources = {
-      x86_64-linux = {
-        url = "https://github.com/cerbernix/client-testing/releases/download/v0.2.0%2Ba6c1867/cerbernix-x86_64-unknown-linux-musl.tar.gz";
-        hash = "sha256-Qc/rdGDYjIsMRDpK42oFtIA3sEwbyBfa8hdz5MFw6gM=";
-      };
-      aarch64-darwin = {
-        url = "https://github.com/cerbernix/client-testing/releases/download/v0.2.0%2Ba6c1867/cerbernix-aarch64-apple-darwin.tar.gz";
-        hash = "sha256-jWlW7/OCkesRA2JZl+vS7ej6e1HFuj1XdWybztueHIo=";
-      };
+      x86_64-linux = "cerbernix-x86_64-unknown-linux-musl.tar.gz";
+      aarch64-darwin = "cerbernix-aarch64-apple-darwin.tar.gz";
     };
 
     mkPackage = system: let
@@ -25,7 +20,8 @@
       inherit version;
 
       src = pkgs.fetchurl {
-        inherit (src) url hash;
+        url = "https://github.com/cerbernix/client-testing/releases/download/${tag}/${src}";
+        sha256 = release.${system};
       };
 
       sourceRoot = ".";

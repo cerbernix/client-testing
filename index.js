@@ -350,32 +350,9 @@ async function main() {
   if (!asset) fail(`Unsupported platform: ${platform}`);
   console.log(`Platform: ${platform} → ${asset}`);
 
-  // --- 2. Resolve download URL via the GitHub API ---
-  // /releases/latest/download/<asset> doesn't URL-encode '+' in tags, so the
-  // redirect target 404s. Going through the API yields a properly-encoded
-  // browser_download_url.
-  const version = getInput('VERSION') || process.env.CERBERNIX_VERSION || 'latest';
-  const releaseApiUrl = version === 'latest'
-    ? 'https://api.github.com/repos/cerbernix/client-testing/releases/latest'
-    : `https://api.github.com/repos/cerbernix/client-testing/releases/tags/${encodeURIComponent(version)}`;
-  debug(`Release API URL: ${releaseApiUrl}`);
-  const releaseResp = await httpRequest('GET', releaseApiUrl, {
-    headers: { 'User-Agent': 'cerbernix-action', 'Accept': 'application/vnd.github+json' },
-  });
-  if (releaseResp.status !== 200) {
-    fail(`GitHub release lookup failed (HTTP ${releaseResp.status}): ${releaseResp.body.slice(0, 300)}`);
-  }
-  let release;
-  try { release = JSON.parse(releaseResp.body); } catch (e) {
-    fail(`GitHub release lookup returned non-JSON: ${releaseResp.body.slice(0, 300)}`);
-  }
-  const matchAsset = (release.assets || []).find((a) => a.name === asset);
-  if (!matchAsset) {
-    const available = (release.assets || []).map((a) => a.name).join(', ') || '(none)';
-    fail(`Release ${release.tag_name} has no asset named '${asset}'. Available: ${available}`);
-  }
-  const downloadUrl = matchAsset.browser_download_url;
-  console.log(`Version: ${release.tag_name}`);
+  const version = getInput('VERSION') || process.env.CERBERNIX_VERSION || `v${require('./release.json').version}`;
+  const downloadUrl = `https://github.com/cerbernix/client-testing/releases/download/${encodeURIComponent(version)}/${asset}`;
+  console.log(`Version: ${version}`);
   debug(`Download URL: ${downloadUrl}`);
 
   // --- 3. Download and install (curl follows GitHub redirects to release CDN) ---
@@ -388,7 +365,7 @@ async function main() {
   } finally {
     fs.rmSync(tmpdir, { recursive: true, force: true });
   }
-  console.log(`Installed cerbernix ${release.tag_name}`);
+  console.log(`Installed cerbernix ${version}`);
 
   // --- 4. Configure post-build-hook ---
   const hookScript = [
